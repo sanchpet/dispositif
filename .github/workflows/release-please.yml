@@ -15,14 +15,21 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
+      - id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.RELEASE_PLEASE_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_APP_KEY }}
+      # App token, not GITHUB_TOKEN: a release PR opened with GITHUB_TOKEN runs no CI.
       - uses: googleapis/release-please-action@v4
         id: release
         with:
+          token: ${{ steps.app.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # Built here rather than on a release event: a release created with
-  # GITHUB_TOKEN does not trigger other workflows.
+  # Built here rather than on a release event, so the release and its
+  # binaries come from one run.
   binaries:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
