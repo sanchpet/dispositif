@@ -103,6 +103,7 @@ fn restricted_tier_lists_only_read_only_tools() {
         "Read Bash",
         "Read,Monitor",
         "Read,Write",
+        "ListAgents SendMessage,Bash",
         "Bash(ls:*)",
         "default",
         "read",
@@ -114,6 +115,11 @@ fn restricted_tier_lists_only_read_only_tools() {
         " Read, Grep,Glob ,WebFetch,WebSearch",
     ))
     .unwrap();
+}
+
+#[test]
+fn restricted_tier_may_relay_to_another_session() {
+    Config::parse(&restricted_with_tools("ListAgents,SendMessage")).unwrap();
 }
 
 #[test]
