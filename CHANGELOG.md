@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/sanchpet/dispositif/compare/v0.4.0...v0.5.0) (2026-12-19)
+
+
+### Features
+
+* **config:** let a restricted tier relay a message to another session ([#13](https://github.com/sanchpet/dispositif/issues/13)) ([ee9667d](https://github.com/sanchpet/dispositif/commit/ee9667dd3902d41345697e84e37467a2045776f9))
+
 ## [0.4.0](https://github.com/sanchpet/dispositif/compare/v0.3.0...v0.4.0) (2026-10-04)
 
 
