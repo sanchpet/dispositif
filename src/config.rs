@@ -311,8 +311,18 @@ const PERMISSION_MODES: [&str; 7] = [
 
 /// What a restricted tier may name in `--tools`: tools that neither run code nor
 /// write files. An allowlist, because claude keeps adding code-running tools
-/// (Monitor) and parses `--tools` on spaces as well as commas.
-pub const RESTRICTED_TOOLS: [&str; 5] = ["Read", "Grep", "Glob", "WebFetch", "WebSearch"];
+/// (Monitor) and parses `--tools` on spaces as well as commas. `SendMessage`
+/// hands text to another Claude session on this machine, which then acts with its
+/// own permissions: list it only for a tier whose senders that session may hear.
+pub const RESTRICTED_TOOLS: [&str; 7] = [
+    "Read",
+    "Grep",
+    "Glob",
+    "WebFetch",
+    "WebSearch",
+    "ListAgents",
+    "SendMessage",
+];
 
 fn valid_peer(peer: &str) -> bool {
     if peer == "*" {
